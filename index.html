@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fußball Designstudio</title>
+<style>
+*{box-sizing:border-box}body{margin:0;padding:20px;font:16px system-ui;background:#071b33;color:#f5f8ff}main{max-width:760px;margin:auto}h1{text-align:center}section{background:#123251;border:1px solid #31516d;border-radius:18px;padding:18px;margin:16px 0}label{display:block;margin:12px 0 5px;font-weight:650}select,input{width:100%;padding:12px;border-radius:10px;border:1px solid #54718a;background:#081d32;color:white;font:inherit}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}button{padding:12px 18px;border:0;border-radius:10px;background:#63e6be;color:#082337;font-weight:bold;margin:14px 8px 0 0;font-size:16px}.hidden{display:none}.summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px}.item{background:#081d32;padding:10px;border-radius:10px}.item small{display:block;color:#b7c8da}.preview{height:250px;display:grid;place-items:center;background:#081d32;border-radius:12px}.shirt{width:180px;height:190px;clip-path:polygon(25% 0,40% 8%,60% 8%,75% 0,100% 20%,84% 42%,76% 34%,76% 100%,24% 100%,24% 34%,16% 42%,0 20%);display:grid;place-items:center;font-weight:900;text-shadow:0 2px 4px #000}.ball{width:170px;height:170px;border-radius:50%;border:8px solid white;display:grid;place-items:center;font-size:24px}.boot{font-size:100px;filter:drop-shadow(0 8px 5px #000)}p{color:#c3d2e0}
+</style></head>
+<body><main>
+<h1>⚽ Fußball Designstudio</h1><p style="text-align:center">Entwirf dein eigenes Trikot, Fußballschuhe oder deinen Ball!</p>
+<section><h2>Dein Design</h2>
+<label for="kind">Was möchtest du designen?</label><select id="kind"><option>Trikot</option><option>Fußballschuhe</option><option>Fußball</option></select>
+<div class="grid"><div><label>Farbe 1</label><select id="c1"></select></div><div><label>Farbe 2</label><select id="c2"></select></div></div>
+<div id="clubbox"><label>Verein</label><select id="club"><option>Ajax Amsterdam</option><option>FC Barcelona</option><option>Real Madrid</option><option>Bayern München</option><option>Borussia Dortmund</option><option>Manchester City</option><option>Liverpool</option><option>Paris Saint-Germain</option><option>Eigener Verein</option></select></div>
+<label>Muster</label><select id="pattern"><option>Wasserwellen</option><option>Streifen</option><option>Punkte</option><option>Blitze</option><option>Einfarbig</option></select>
+<label>Hersteller</label><select id="brand"><option>Nike</option><option>Adidas</option><option>Puma</option><option>Lacoste</option><option>New Balance</option><option>Eigene Marke</option></select>
+<div id="sponsorbox"><label>Sponsor / Aufdruck</label><input id="sponsor" placeholder="z. B. dein Name"></div>
+<div id="solebox" class="hidden"><label>Sohle</label><select id="sole"><option>FG – Naturrasen</option><option>AG – Kunstrasen</option><option>SG – weicher Rasen</option><option>TF – Turf</option><option>IN – Halle</option></select></div>
+<div id="matbox" class="hidden"><label>Ballmaterial</label><select id="material"><option>PU-Kunststoff</option><option>TPU</option><option>Synthetikleder</option><option>Plüsch</option></select></div>
+<button id="reveal">Design enthüllen</button><button id="reset" style="background:#31516d;color:white">Neu starten</button>
+</section>
+<section><h2>Dein Zwischenstand</h2><div class="summary" id="summary"></div><p>Deine Auswahl wird gezeigt – das fertige Aussehen bleibt bis zur Enthüllung geheim.</p></section>
+<section id="result" class="hidden"><h2>🎉 Dein fertiges Design!</h2><div class="preview" id="preview"></div><div class="summary" id="final"></div></section>
+</main>
+<script>
+const palette={"Hellblau":"#67c9f5","Weiß":"#f5f7fa","Rot":"#e63946","Schwarz":"#171923","Dunkelblau":"#173b75","Grün":"#20a56b","Gelb":"#ffd43b","Orange":"#ff8c32","Lila":"#8b5cf6","Pink":"#ef75b5","Grau":"#8b98a7"};
+const $=id=>document.getElementById(id);["c1","c2"].forEach(id=>{$(id).innerHTML=Object.keys(palette).map(x=>`<option>${x}</option>`).join("")});
+$("c1").value="Hellblau";$("c2").value="Weiß";$("brand").value="Lacoste";$("club").value="Ajax Amsterdam";
+function visible(){let k=$("kind").value;$("clubbox").classList.toggle("hidden",k==="Fußballschuhe");$("sponsorbox").classList.toggle("hidden",k==="Fußballschuhe");$("solebox").classList.toggle("hidden",k!=="Fußballschuhe");$("matbox").classList.toggle("hidden",k!=="Fußball");$("result").classList.add("hidden");summary()}
+function data(){let k=$("kind").value,a=[["Kategorie",k],["Farbe 1",$("c1").value],["Farbe 2",$("c2").value],["Muster",$("pattern").value],["Hersteller",$("brand").value]];if(k!=="Fußballschuhe")a.push(["Verein",$("club").value]);if(k==="Fußballschuhe")a.push(["Sohle",$("sole").value]);if(k==="Fußball")a.push(["Material",$("material").value]);if(k!=="Fußballschuhe"&&$("sponsor").value)a.push(["Aufdruck",$("sponsor").value]);return a}
+function summary(){ $("summary").innerHTML=data().map(([a,b])=>`<div class="item"><small>${a}</small><b>${b}</b></div>`).join("")}
+$("kind").onchange=visible;document.querySelectorAll("select,input").forEach(e=>e.addEventListener("change",summary));$("sponsor").addEventListener("input",summary);
+$("reveal").onclick=()=>{if($("c1").value===$("c2").value){alert("Bitte wähle zwei unterschiedliche Farben.");return}let k=$("kind").value,c1=palette[$("c1").value],c2=palette[$("c2").value],p=$("pattern").value;let bg=p==="Streifen"?`repeating-linear-gradient(45deg,${c1} 0 18px,${c2} 19px 28px)`:p==="Punkte"?`radial-gradient(${c2} 3px,${c1} 4px)`:p==="Blitze"?`repeating-linear-gradient(120deg,${c1} 0 30px,${c2} 31px 38px,${c1} 39px 60px)`:`linear-gradient(90deg,${c1} 0 50%,${c2} 50%)`;let art=k==="Trikot"?`<div class="shirt" style="background:${bg}">${$("sponsor").value||$("club").value}</div>`:k==="Fußballschuhe"?`<div class="boot" style="color:${c1}">👟</div>`:`<div class="ball" style="background:${bg}">⚽</div>`;$("preview").innerHTML=art;$("final").innerHTML=data().map(([a,b])=>`<div class="item"><small>${a}</small><b>${b}</b></div>`).join("");$("result").classList.remove("hidden");$("result").scrollIntoView({behavior:"smooth"})};
+$("reset").onclick=()=>{location.reload()};visible();
+</script></body></html>
